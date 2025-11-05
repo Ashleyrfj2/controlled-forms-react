@@ -1,16 +1,63 @@
-# React + Vite
+import { useState } from 'react';
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+const Bookshelf = () => {
+  const [books, setBooks] = useState([
+    { title: 'Fourth Wing', author: 'Rebecca Yarros' },
+    { title: 'The Lion, the Witch and the Wardrobe', author: 'C.S. Lewis' },
+  ]);
 
-Currently, two official plugins are available:
+  const [form, setForm] = useState({ title: '', author: '' });
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setForm(prev => ({ ...prev, [name]: value }));
+  };
 
-## React Compiler
+  const handleAddBook = (event) => {
+    event.preventDefault();
+    if (form.title.trim() && form.author.trim()) {
+      setBooks(prev => [...prev, { title: form.title, author: form.author }]);
+      setForm({ title: '', author: '' });
+    }
+  };
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  return (
+    <div className="bookshelfDiv">
+      <div className="formDiv">
+        <h3>Add a Book</h3>
+        <form onSubmit={handleAddBook}>
+          <div>
+            <label>
+              Title
+              <input name="title" value={form.title} onChange={handleInputChange} />
+            </label>
+          </div>
+          <div>
+            <label>
+              Author
+              <input name="author" value={form.author} onChange={handleInputChange} />
+            </label>
+          </div>
+          <button type="submit">Add</button>
+        </form>
+      </div>
 
-## Expanding the ESLint configuration
+      <div className="bookCardsDiv">
+        {books.map((book, idx) => (
+          <div key={idx} className="bookCard">
+            <h4>{book.title}</h4>
+            <p>{book.author}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+export default Bookshelf;
+
+
+
+
+
+
