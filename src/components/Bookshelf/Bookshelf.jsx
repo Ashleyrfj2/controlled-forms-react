@@ -31,8 +31,8 @@ const handleInputChange = (event) => {
 
 
 
-    
-    <div className="formDiv">
+    <div className="bookshelfDiv">
+            <div className="formDiv">
     <h3>Add a Book</h3>
 
     <label htmlFor='title'>Title:</label>
@@ -52,22 +52,22 @@ const handleInputChange = (event) => {
       />
       <button type="submit">Add Book</button>
     </form>
-        
+      </div>  
 
-</div>
-<div className="bookCardsDiv">{/* Book cards will display here */}
-  <ul>
+
+<div className="bookshelfDiv">
+  
     {newBooks.map((book, index) => (
-      <div className='bookCardsDiv' key={index}>
-        <li>{book.title} by {book.author}</li>
+      <div className='bookCard' key={index}>
+        <h4>{book.title} by {book.author}</h4>
         <h5>{book.title}</h5>
         <h6>By {book.author}</h6>
       </div>
     ))}
-  </ul>
-
   
+</div>
   </div>
+  
   
   
   
